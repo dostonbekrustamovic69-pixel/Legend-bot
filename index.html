@@ -1,36 +1,27 @@
-<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>PIRAMIDA - RUS BILLIARDI</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0a1628;color:#fff;overflow:hidden;height:100dvh}
-.page{display:none;height:100dvh;overflow-y:auto;padding-bottom:90px}.page.active{display:block}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
-.logo{font-weight:900;letter-spacing:3px;color:#e8c87a;font-size:18px}.logo span{font-size:10px;letter-spacing:4px;color:#9aa8c0;display:block}
-.pill{background:rgba(255,255,255,.12);padding:8px 12px;border-radius:20px;font-weight:800;font-size:14px}
-.card{background:#16263f;border:1px solid #243a5e;border-radius:20px;padding:16px;margin:12px}
-.btn{width:100%;padding:16px;border:none;border-radius:16px;font-weight:900;font-size:16px;cursor:pointer}
-.gold{background:linear-gradient(180deg,#ffe27a,#d9a400);color:#222}.red{background:#e11d48;color:#fff}.dark{background:#1e3352;color:#fff;border:1px solid #2c456e}
-.row{display:flex;gap:10px}.col{flex:1}
-.opt{border:2px solid #2c456e;background:#1e3352;border-radius:16px;padding:14px;cursor:pointer}.opt.sel{border-color:#ffe27a;background:#2a3a5e}
-.small{color:#9aa8c0;font-size:13px;margin-top:4px}
-.badge{background:#e11d48;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:900;position:absolute;top:-8px;right:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#0f1e35;display:flex;padding:10px 0 18px;border-top:1px solid #243a5e;z-index:50}
-.bottom button{flex:1;background:none;border:none;color:#8aa0bd;font-size:11px;cursor:pointer}.bottom button.active{color:#ffe27a}.bottom b{display:block;font-size:20px}
-input{width:100%;padding:14px;border-radius:14px;border:1px solid #2c456e;background:#0f1e35;color:#fff;outline:none}
-/* LOADER */
-#loader{position:fixed;inset:0;background:#0a1628;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-.circle{width:210px;height:210px;border-radius:50%;border:1px solid #243a5e;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:25px;position:relative}
-.circle:before{content:'';position:absolute;inset:-2px;border-radius:50%;border:3px solid transparent;border-top-color:#e8c87a;animation:sp 1.2s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.bar{width:85%;height:10px;background:#1a2a45;border-radius:10px;overflow:hidden;margin-top:20px}.fill{height:100%;width:0%;background:linear-gradient(90deg,#fff,#e8c87a)}
-/* DONAT */
-#donat{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:90;display:none;align-items:flex-end;justify-content:center}
-#donat.show{display:flex}.donatBox{background:#16263f;width:100%;border-radius:28px 28px 0 0;padding:22px;padding-bottom:30px;text-align:center;animation:up .3s}@keyframes up{from{transform:translateY(100%)}}
-/* GAME */
-#gameCanvas{width:100%;background:#0b3d2e;border:8px solid #6b3a1f;border-radius:14px;touch-action:none}
-.kuchWrap{display:flex;gap:10px;align-items:center;margin-top:10px}
-#kuch{flex:1;accent-color:#e11d48}
-.vs{display:flex;align-items:center;justify-content:space-around;padding:14px}.vs b{font-size:38px;color:#e8c87a}
-.shopCard{background:#1e3352;border-radius:18px;padding:12px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
-</style></head>
-<body>
+<!DOCTYPE html>
+<html lang="uz"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIRAMIDA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#0a1628;color:#fff}
+.page{display:none;padding:15px;padding-bottom:90px}
+.page.show{display:block}
+.top{display:flex;justify-content:space-between;background:#0f2240;padding:10px;border-radius:12px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-weight:800;margin:7px 0;cursor:pointer}
+.gold{background:#ffe066;color:#000}
+.red{background:#e11d48;color:#fff}
+.dark{background:#1e3352;color:#fff}
+.card{background:#1e3352;border-radius:14px;padding:13px;margin:8px 0}
+.small{color:#9aa8c0;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0f2240;display:flex;padding:10px 0}
+.bottom button{flex:1;background:none;border:none;color:#9aa8c0;cursor:pointer}
+.bottom button.on{color:#ffd700}
+#loader{position:fixed;inset:0;background:#0a1628;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bar{width:80%;height:10px;background:#1a2a45;border-radius:10px;overflow:hidden;margin-top:20px}
+.fill{height:100%;width:0%;background:#e8c87a}
+</style></head><body>
 
-<!-- LOADER -->
-<div id="loader"><div style="background:#e11d48;padding:8px 14px;border-radius:20px;font-weight:900">✕ LEGEND BILLIARD ONLINE</div><div
+<div id="loader">
+<div style="background:#e11d48;padding
