@@ -1,30 +1,36 @@
 import os
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
-
 TOKEN = os.getenv("TOKEN")
 bot = telebot.TeleBot(TOKEN)
-GAME_URL = "https://google.com"
-
-user_lang = {}
-
-TEXTS = {
-    "uz": {
-        "choose": "🌍 Tilni tanlang / Выберите язык / Тилни танланг",
-        "start": "🔥 SALOM, LEGEND! 🔥\n\n👋 Xush kelibsan, {name}!\nSen hozir eng zo'r botdasan 😎\n\n🎮 Bu yerda nimalar bor?\n🎲 O'yinlar - omadingni sinab ko'r!\n🏆 Reyting - kim eng kuchli ekanini ko'r!\n💎 Sovg'alar - har kuni bonus ol!\n\n👥 Guruhimizga ham qo'shil:\n👉 @Legend_bliard\n\n👑 Savol bo'lsa admin ga yoz:\n👉 @dostonceek\n\n⚡ Tayyormisan?\n👇 Pastdagi tugmani bos va o'yinni boshlaymiz!\n\n🍀 Omad senga, Legend!",
-        "play": "🎱 O'ynash",
-        "group": "👥 O'yinchilar guruhi",
-        "lang": "🌍 Til",
-        "admin": "👑 Admin"
-    },
-    "ru": {
-        "choose": "🌍 Выберите язык / Tilni tanlang / Тилни танланг",
-        "start": "🔥 ПРИВЕТ, LEGEND! 🔥\n\n👋 Добро пожаловать, {name}!\nТы в самом крутом боте 😎\n\n🎮 Что здесь есть?\n🎲 Игры - испытай свою удачу!\n🏆 Рейтинг - узнай кто самый сильный!\n💎 Подарки - получай бонус каждый день!\n\n👥 Присоединяйся к нашей группе:\n👉 @Legend_bliard\n\n👑 Если есть вопросы, пиши админу:\n👉 @dostonceek\n\n⚡ Ты готов?\n👇 Нажми кнопку ниже и начнем игру!\n\n🍀 Удачи тебе, Legend!",
-        "play": "🎱 Играть",
-        "group": "👥 Группа игроков",
-        "lang": "🌍 Язык",
-        "admin": "👑 Админ"
-    },
-    "kr": {
-        "choose": "🌍 Тилни танланг / Tilni tanlang / Выберите язык",
-        "start": "🔥
+T = {
+ "uz": ["Tilni tanlang", "Salom! LEGEND BILLIARD ga xush kelibsan!\n\nGuruh: @Legend_bliard\nAdmin: @dostonceek", "Oynash", "Oyinchi guruhi", "Til", "Admin"],
+ "ru": ["Vyberite yazik", "Privet! Dobro pojalovat v LEGEND BILLIARD!\n\nGruppa: @Legend_bliard\nAdmin: @dostonceek", "Igrat", "Gruppa igrokov", "Yazik", "Admin"],
+ "kr": ["Tilni tanlang", "Salom! LEGEND BILLIARD ga xush kelibsan!\n\nGuruh: @Legend_bliard\nAdmin: @dostonceek", "Oynash", "Oyinchi guruhi", "Til", "Admin"]
+}
+def lang_kb():
+    m = InlineKeyboardMarkup()
+    m.add(InlineKeyboardButton("Ozbekcha", callback_data="lang_uz"))
+    m.add(InlineKeyboardButton("Russkiy", callback_data="lang_ru"))
+    m.add(InlineKeyboardButton("Uzbekcha", callback_data="lang_kr"))
+    return m
+def main_kb(l):
+    t = T[l]
+    m = InlineKeyboardMarkup()
+    m.add(InlineKeyboardButton(t[2], url="https://google.com"))
+    m.add(InlineKeyboardButton(t[3], url="https://t.me/Legend_bliard"))
+    m.add(InlineKeyboardButton(t[5], url="https://t.me/dostonceek"))
+    m.add(InlineKeyboardButton(t[4], callback_data="change"))
+    return m
+@bot.message_handler(commands=["start"])
+def start(message):
+    bot.send_message(message.chat.id, "Tilni tanlang / Vyberite yazik", reply_markup=lang_kb())
+@bot.callback_query_handler(func=lambda c: True)
+def cb(call):
+    if call.data.startswith("lang_"):
+        l = call.data.split("_")[1]
+        n = call.from_user.first_name
+        bot.send_message(call.message.chat.id, T[l][1], reply_markup=main_kb(l))
+    elif call.data == "change":
+        bot.send_message(call.message.chat.id, "Tilni tanlang / Vyberite yazik", reply_markup=lang_kb())
+bot.infinity_polling()
