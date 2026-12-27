@@ -25,3 +25,46 @@ body{background:#0a1628;color:#fff}
 
 <div id="loader">
 <div style="background:#e11d48;padding
+<div style="background:#e11d48;padding:8px 18px;border-radius:20px;font-weight:900">LEGEND BILLIARD ONLINE</div>
+<div style="font-size:36px;color:#e8c87a;font-weight:900;margin-top:20px">PIRAMIDA</div>
+<div style="font-size:60px;margin:20px">🎱</div>
+<div style="font-size:40px;font-weight:900"><span id="num">0</span>%</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+
+<div id="p-home" class="page">
+<div class="top"><b>⭐ 0 +</b><b>🏆 Turnir</b><b style="background:#e11d48;padding:6px 12px;border-radius:20px">❤️ DONAT</b></div>
+<div class="card"><b>♟️ Shaxmat</b><div class="small">Do'stlar bilan onlayn o'yna</div><button class="btn gold" onclick="showPage('p-online')">O'ynash ></button></div>
+<button class="btn gold" onclick="alert('Keyin yozamiz!')">🟡 Onlayn raqib qidirish</button>
+<button class="btn dark" onclick="alert('Keyin yozamiz!')">🤖 Bot bilan o'ynash</button>
+<button class="btn dark" onclick="alert('Keyin yozamiz!')">🟣 Do'stim bilan onlayn</button>
+</div><div id="p-online" class="page">
+<h2>Onlayn o'ynash</h2>
+<div class="card">Hozircha bo'sh!</div>
+<button class="btn dark" onclick="showPage('p-home')">🔙 Orqaga</button>
+</div>
+
+<div class="bottom">
+<button class="on" onclick="showPage('p-home',this)">🎮<br>O'yin</button>
+<button onclick="alert('Keyin!')">🏆<br>Reyting</button>
+<button onclick="alert('Keyin!')">🛒<br>Market</button>
+<button onclick="alert('Keyin!')">👥<br>Do'stlar</button>
+<button onclick="alert('Keyin!')">👤<br>Profil</button>
+</div>
+
+<script>
+function showPage(id,el){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+if(el){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+}
+let p=0;
+let ti=setInterval(()=>{
+p+=15; if(p>100)p=100;
+document.getElementById('num').innerText=p;
+document.getElementById('fill').style.width=p+'%';
+if(p>=100){clearInterval(ti);
+setTimeout(()=>{document.getElementById('loader').style.display='none';showPage('p-home');},300);
+}
+},200);
+</script></body></html>
